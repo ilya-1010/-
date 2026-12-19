@@ -1,0 +1,10 @@
+dz-app/
+├── .github/workflows/build.yml
+├── build.gradle
+├── settings.gradle
+├── gradle.properties
+└── app/
+    ├── build.gradle
+    └── src/main/
+        ├── AndroidManifest.xml
+        └── java/com/example/dz/MainActivity.kt
