@@ -1,0 +1,27 @@
+name: Build APK
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build APK
+        run: |
+          gradle wrapper --gradle-version 8.5
+          ./gradlew assembleRelease
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: dz-app
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+
+3. **Коммит.** Зелёная кнопка **Commit changes** справа вверху → в появившемся окошке ещё раз нажми **Commit changes**.
+
+После коммита сборка запустится сама: вкладка **Actions** → строка **Build APK** с жёлтым кружком 🟡, через 5–10 минут он станет зелёным ✅ — и можно качать ZIP из **Artifacts** с APK внутри.
+
+Кстати, обращаю внимание: файлы самого проекта (gradle-конфиги, MainActivity.kt, манифест из моих сообщений выше) уже добавлены в репозиторий? Если Actions отвалится с ошибкой «file not found» — значит, их ещё нет, и нужно сначала добавить их через **Add file → Create new file** (путь типа `build.gradle`, `app/build.gradle`, `app/src/main/AndroidManifest.xml`, `app/src/main/java/com/example/dz/MainActivity.kt`). Как закончишь коммит — расскажи, что видишь 🟡✅❌
